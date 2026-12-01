@@ -1,4 +1,5 @@
 import os
+import dj_database_url
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -37,18 +38,25 @@ TEMPLATES = [{
     ]},
 }]
 
-if os.getenv("USE_SQLITE") == "1":
-    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
-else:
-    DATABASES = {"default": {
-        "ENGINE": "django.db.backends.mysql",
-        "NAME": os.getenv("DB_NAME", "employee_performance"),
-        "USER": os.getenv("DB_USER", ""),
-        "PASSWORD": os.getenv("DB_PASSWORD", ""),
-        "HOST": os.getenv("DB_HOST", "127.0.0.1"),
-        "PORT": os.getenv("DB_PORT", "3306"),
-        "OPTIONS": {"charset": "utf8mb4"},
-    }}
+# if os.getenv("USE_SQLITE") == "1":
+#     DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
+# else:
+#     DATABASES = {"default": {
+#         "ENGINE": "django.db.backends.mysql",
+#         "NAME": os.getenv("DB_NAME", "employee_performance"),
+#         "USER": os.getenv("DB_USER", ""),
+#         "PASSWORD": os.getenv("DB_PASSWORD", ""),
+#         "HOST": os.getenv("DB_HOST", "127.0.0.1"),
+#         "PORT": os.getenv("DB_PORT", "3306"),
+#         "OPTIONS": {"charset": "utf8mb4"},
+#     }}
+DATABASES = {
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600,
+    )
+}
+
 
 AUTH_USER_MODEL = "core.User"
 AUTH_PASSWORD_VALIDATORS = [
@@ -80,5 +88,5 @@ CORS_ALLOWED_ORIGINS=[
     "https://frontend-five-nu-34.vercel.app"
 ]
 CSRF_TRUSTED_ORIGINS=[
-    "https://frontend-five-nu-34.vercel.app/"
+    "https://frontend-five-nu-34.vercel.app"
 ]
